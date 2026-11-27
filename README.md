@@ -144,7 +144,7 @@ These values are set directly in the code:
 
 ## Online
 
-This bot is uploaded to the platform Lichess uder the name "Heraclesbot". One can play against it in blitz and rapid whenever the bot is online.
+This bot is uploaded to the platform Lichess under the name "Heraclesbot". One can play against it in blitz and rapid whenever the bot is online.
 
 ## License
 
