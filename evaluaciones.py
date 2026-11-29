@@ -80,11 +80,49 @@ registro(11, tablasEvaluacion.tablaEvaluacionReyBlancoApertura,  tablasEvaluacio
 registro(21, tablasEvaluacion.tablaEvaluacionReyNegroApertura,   tablasEvaluacion.tablaEvaluacionReyNegroFinal, -1)
 
 def evaluacionV3(posicion):
+    peonesBlancos = [0]*8
+    peonesNegros = [0]*8
+    torresB = []
+    torresN = []
     puntosApertura = puntosFinal = numeroPiezasNP = 0
+
     for i, pz in enumerate(posicion.tablero):
         if pz:
-            if pz%10!=6:
+            if pz%10 != 6:
                 numeroPiezasNP += 1
+                if pz == 15:
+                    torresB.append(i%8)
+                elif pz == 25:
+                    torresN.append(i%8)
+            elif pz == 16:
+                peonesBlancos[i%8] += 1
+            else:
+                peonesNegros[i%8] += 1
+                
             puntosApertura += tablaApertura[pz][i]
             puntosFinal += tablaFinal[pz][i]
-    return (numeroPiezasNP*puntosApertura + (16-numeroPiezasNP)*puntosFinal)/16000 + posicion.puntos
+
+    doblados = 0
+    for i in range(8):
+        pB = peonesBlancos[i]
+        pN = peonesNegros[i]
+        if pB > 1: 
+            doblados -= 0.18*(pB-1)
+        if pN > 1: 
+            doblados += 0.18*(pN-1)
+
+    torres = 0
+    for f in torresB:          # semi-abierta: no hay peón enemigo; abierta: sin peones
+        if peonesBlancos[f] == 0:
+            torres += 0.18
+            if peonesNegros[f] == 0:
+                torres += 0.18
+    for f in torresN:
+        if peonesNegros[f] == 0:
+            torres -= 0.18
+            if peonesBlancos[f] == 0:
+                torres -= 0.18
+
+    return ((numeroPiezasNP*puntosApertura + (16-numeroPiezasNP)*puntosFinal)/16000
+            + posicion.puntos + doblados + torres)
+
